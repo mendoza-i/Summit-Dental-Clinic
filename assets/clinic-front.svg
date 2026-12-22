@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" preserveAspectRatio="xMidYMid slice">
+<!-- Original illustration. Not a real building or address. -->
+<rect width="900" height="640" fill="#fbe3da"/><circle cx="150" cy="130" r="46" fill="#fff"/>
+<path fill="#b3d9d7" d="M0,270C70,190 120,170 170,190C210,206 230,150 290,150C350,150 380,240 460,230C560,218 600,130 700,150C790,168 840,230 900,240V640H0z"/>
+<path fill="#8fc6c2" d="M0,340C120,280 240,300 360,320C520,346 720,270 900,320V640H0z"/>
+<path fill="#1e6e72" d="M40,330l32,76h-65zM40,376l43,76h-87zM40,421l54,76h-109zM34,493h11v30h-11z"/>
+<path fill="#154c51" d="M96,270l42,100h-85zM96,330l57,100h-114zM96,390l71,100h-143zM88,485h15v40h-15z"/>
+<path fill="#1e6e72" d="M150,350l29,68h-58zM150,391l39,68h-77zM150,432l49,68h-97zM145,496h10v27h-10z"/>
+<path fill="#154c51" d="M806,260l44,104h-88zM806,322l59,104h-118zM806,385l74,104h-149zM798,484h16v42h-16z"/>
+<path fill="#1e6e72" d="M860,320l34,80h-68zM860,368l46,80h-91zM860,416l57,80h-114zM854,492h12v32h-12z"/>
+<path fill="#1e6e72" d="M760,350l29,68h-58zM760,391l39,68h-77zM760,432l49,68h-97zM755,496h10v27h-10z"/>
+<path fill="#fff" d="M200,530V214h500v316z"/><path fill="#1e6e72" d="M184,190h532v34H184z"/><path fill="#e6f4f1" d="M200,224h500v26H200z"/>
+<rect x="232" y="250" width="436" height="58" rx="8" fill="#1e6e72"/><g transform="translate(272 280) scale(.55)"><path fill="#fff" d="M-30,-22C-30,-40 -14,-44 -8,-34C-4,-28 4,-28 8,-34C14,-44 30,-40 30,-22C30,-4 22,4 20,20C18,38 10,40 7,26C5,14 -5,14 -7,26C-10,40 -18,38 -20,20C-22,4 -30,-4 -30,-22z"/></g><text x="306" y="291" font-family="Wix Madefor Display Variable,Wix Madefor Display,Arial,sans-serif" font-weight="700" font-size="34" fill="#fff">Summit Dental</text>
+<rect x="232" y="346" width="250" height="140" rx="6" fill="#8fc6c2"/><path fill="#cfe9e6" d="M232,346h130l-90,140h-40z"/><path stroke="#fff" stroke-width="8" d="M357,346v140" /><rect x="222" y="486" width="270" height="12" rx="4" fill="#f2a798"/>
+<rect x="530" y="346" width="122" height="184" rx="6" fill="#1e6e72"/><rect x="544" y="360" width="94" height="112" rx="4" fill="#cfe9e6"/><rect x="560" y="384" width="62" height="42" rx="4" fill="#fff"/><g fill="#8fc6c2"><rect x="570" y="394" width="42" height="5" rx="2.5"/><rect x="570" y="404" width="42" height="5" rx="2.5"/><rect x="570" y="414" width="26" height="5" rx="2.5"/></g><rect x="626" y="484" width="8" height="26" rx="4" fill="#fff"/>
+<path fill="#f2a798" d="M516,350h150l16,-28H500z"/><path fill="#fff" d="M537,350h22l5,-28h-20zM580,350h22l0,-28h-20zM623,350h22l-5,-28h-20z" opacity=".75"/>
+<path fill="#d9e6e4" d="M0,540L900,512V640H0z"/><path fill="#fff" d="M0,530L900,502V520L0,548z"/><path fill="#6f8894" d="M0,590L900,556V640H0z"/><path stroke="#fff" stroke-width="6" stroke-dasharray="46 34" d="M0,622L900,588"/>
+<path fill="#de8473" d="M668,488h44l-6,42h-32z"/><g fill="#1e6e72"><ellipse cx="690" cy="462" rx="16" ry="34"/><ellipse cx="672" cy="472" rx="11" ry="26" transform="rotate(-28 672 472)"/><ellipse cx="708" cy="472" rx="11" ry="26" transform="rotate(28 708 472)"/></g>
+<path fill="#de8473" d="M168,488h44l-6,42h-32z"/><g fill="#1e6e72"><ellipse cx="190" cy="462" rx="16" ry="34"/><ellipse cx="172" cy="472" rx="11" ry="26" transform="rotate(-28 172 472)"/><ellipse cx="208" cy="472" rx="11" ry="26" transform="rotate(28 208 472)"/></g>
+</svg>

@@ -100,7 +100,7 @@ function showStatus() {
   const status = openStatus();
   const short = (text) => text.replaceAll(":00", "").replaceAll(/([A-Z]\w\w)\w*day/g, "$1") // "Monday, 9:00 AM" becomes "Mon, 9 AM"
     .replace(/\d.*/, (time) => time.replaceAll(" ", "\u00a0")); // keeps "9 AM to 5 PM" on one line
-  $("open-now").textContent = status.text.replaceAll(":00", "");
+  $("open-now").textContent = status.text.replaceAll(":00", "").replace(/(\d+) (AM|PM)/g, "$1\u00a0$2");
   $("open-now").classList.toggle("is-open", status.open);
   $("hours-short").textContent = short(hoursSummary(HOURS.filter((row) => !row.closed))[0]);
 }
@@ -143,7 +143,7 @@ async function copyMessage() {
 
 /* ---------- Corner buttons and motion ---------- */
 function showDock() {
-  $("dock").classList.toggle("scrolled", scrollY > 500);
+  $("dock").classList.toggle("scrolled", scrollY > 300);
 }
 
 function setStill(still) {

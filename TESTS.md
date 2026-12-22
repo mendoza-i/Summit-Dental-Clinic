@@ -1,6 +1,6 @@
 # Test results
 
-Version 2, tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
+Version 3, tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
 
 ## Automatic: `python tests/test_site.py`
 
@@ -11,7 +11,7 @@ Version 2, tested on 23 December 2026 on a local copy in Chromium. Phone and tab
 | Layout | No sideways scrolling and no cut-off text at 320, 360, 390, 768, 1024, 1440, 1920 and 2560 px. Main button shows without scrolling at 390 x 844 and 1366 x 650. |
 | Links | Every appointment button and the big coral band lead to `#request`. Every in-page link has a target. |
 | Loading | No console errors or failed files. Every file loads from the site itself. |
-| Reading | Lowest text contrast is 5.57:1 (the goal is 4.5:1). Main controls are at least 44 px tall. |
+| Reading | Lowest text contrast is 4.97:1 (the goal is 4.5:1). Main controls are at least 44 px tall. |
 | Keyboard | Tab reaches every control with a visible focus ring. Arrow keys change the day. |
 | Request | The message follows the choices, copying works, and nothing is sent, stored or put in the address. |
 | Chat | Answers price, hours, location, HMO, services and booking, with Taglish questions. Health questions go to a dentist. Typed code stays plain text. Escape closes it. |
@@ -27,6 +27,9 @@ Version 2, tested on 23 December 2026 on a local copy in Chromium. Phone and tab
 |---|---|---|---|
 | Version 1 | 70.3% | 28.3% | 1.4% |
 | Version 2 | 61.5% | 29.9% | 8.6% |
+| Version 3 | 65.8% | 25.5% | 8.7% |
+
+Version 2 had the right total, but the dark teal sat in one place: it filled 60.3% of the first screen and felt heavy. Version 3 brings that down to 25.4%.
 
 Version 1 was measured at 1440 px. The last column includes the pink in the pictures.
 

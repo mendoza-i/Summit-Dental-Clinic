@@ -24,13 +24,13 @@
 
   --enamel: #ffffff;      /* 60: main background */
   --rinse: #dcf0ec;       /* 60: pale teal sections */
-  --mist: #f0f9f7;        /* 60: hero background, almost white */
   --teal: #1e6e72;        /* 30: clinic name, links, icons, request section, footer */
   --teal-dark: #185b5f;   /* 30: teal buttons when hovered */
   --mint: #d6f0ec;        /* 30: lines and small text on teal */
   --coral: #ff8a70;       /* 10: main buttons only */
   --coral-hover: #ffa28c;
-  --slate: #22343f;       /* text */
+  --ink: #06222b;         /* the clinic name and headings, the darkest color on the page */
+  --slate: #16303a;       /* text */
   --slate-soft: #4a606c;  /* small notes */
   --line: #b9d6d2;        /* thin lines */
 
@@ -54,7 +54,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 1rem; scroll-padding-bottom: 5rem; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--enamel); color: var(--slate); font: 1.0625rem/1.6 var(--text); }
 img, svg { display: block; max-width: 100%; height: auto; }
-h1, h2, h3 { font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
+h1, h2, h3 { color: var(--ink); font-family: var(--display); line-height: 1.12; margin: 0; text-wrap: balance; }
 h1 { font-size: clamp(2.125rem, 1.3rem + 3vw, 3.75rem); font-weight: 700; letter-spacing: -.025em; }
 h2 { font-size: clamp(1.75rem, 1.3rem + 1.7vw, 2.625rem); font-weight: 700; letter-spacing: -.02em; }
 h3 { font-size: 1.3125rem; font-weight: 700; letter-spacing: -.01em; }
@@ -100,24 +100,24 @@ a { color: var(--teal); text-underline-offset: .2em; }
 .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--slate); font-weight: 600; font-size: 1rem; text-decoration: none; }
 .site-header nav a:hover { color: var(--teal); text-decoration: underline; text-decoration-thickness: 2px; }
 
-.hero { position: relative; overflow: clip; background: var(--mist); }
+.hero { position: relative; overflow: clip; background: var(--enamel); }
 .contour { position: absolute; pointer-events: none; max-width: none; width: 780px; left: -330px; top: -170px; }
 .hero .wrap { position: relative; }
 .hero-text { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.125rem; padding-block: 1.75rem .5rem; }
-.brand { color: var(--teal); position: relative; display: block; width: fit-content; font-size: min(12.7vw, 1.2rem + 7.2vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; padding-bottom: .26em; white-space: nowrap; }
+.brand { color: var(--ink); position: relative; display: block; width: fit-content; font-size: min(12.7vw, 1.2rem + 7.2vw, 6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; padding-bottom: .26em; white-space: nowrap; }
 .brand svg { position: absolute; left: 0; bottom: 0; width: 100%; height: .24em; overflow: visible; }
-.brand path { fill: none; stroke: var(--coral); stroke-width: 7; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; animation: draw 9s ease-in-out infinite; }
-.tagline { display: block; margin-top: .5rem; font-size: clamp(1.375rem, 1rem + 1.5vw, 2rem); font-weight: 600; letter-spacing: -.015em; line-height: 1.2; }
+.brand path { fill: none; stroke: var(--coral); stroke-width: 9; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 100; animation: draw 9s ease-in-out infinite; }
+.tagline { display: block; color: var(--teal); margin-top: .5rem; font-size: clamp(1.5rem, 1rem + 1.7vw, 2.25rem); font-weight: 700; letter-spacing: -.015em; line-height: 1.2; }
 .lead { font-size: clamp(1.0625rem, 1rem + .3vw, 1.1875rem); max-width: 44ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
 .hero .button.big { animation: pulse 3.6s ease-out infinite; }
 .facts { display: grid; border-top: 1px solid var(--line); }
 .facts li { display: flex; align-items: center; gap: .875rem; border-bottom: 1px solid var(--line); }
 .facts li:last-child { border: 0; }
-.facts svg { color: var(--teal); width: 1.75rem; height: 1.75rem; }
+.facts svg { width: 2.75rem; height: 2.75rem; padding: .5625rem; border-radius: 50%; background: var(--teal); color: #fff; }
 .facts a { flex: 1; padding-block: .625rem; color: var(--slate); text-decoration: none; line-height: 1.4; }
 .facts a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
-.facts strong { display: block; }
+.facts strong { display: block; color: var(--ink); font-size: 1.125rem; }
 #open-now.is-open::before { content: ""; display: inline-block; width: .625rem; height: .625rem; margin-right: .5rem; border-radius: 50%; background: #1b9a68; animation: beat 2s ease-in-out infinite; }
 .hero-art { position: relative; }
 .hero-art > img { width: 100%; height: clamp(260px, 66vw, 480px); object-fit: cover; object-position: 38% 50%; clip-path: url(#edge-tall); }
@@ -178,6 +178,7 @@ a { color: var(--teal); text-underline-offset: .2em; }
 .faq summary:hover { color: var(--teal); }
 .faq details p { padding-bottom: 1.25rem; }
 
+.request h2, .chat header h2 { color: #fff; }
 .request { --focus: #ffffff; background: var(--teal); color: #fff; }
 .request .inner { position: relative; overflow: clip; }
 .request .contour { filter: brightness(0) invert(1); left: auto; right: -320px; top: -120px; -webkit-mask-image: linear-gradient(#000 45%, transparent 72%); mask-image: linear-gradient(#000 45%, transparent 72%); }

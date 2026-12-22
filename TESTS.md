@@ -1,6 +1,6 @@
 # Test results
 
-Version 3, tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
+Version 4, tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
 
 ## Automatic: `python tests/test_site.py`
 
@@ -28,8 +28,9 @@ Version 3, tested on 23 December 2026 on a local copy in Chromium. Phone and tab
 | Version 1 | 70.3% | 28.3% | 1.4% |
 | Version 2 | 61.5% | 29.9% | 8.6% |
 | Version 3 | 65.8% | 25.5% | 8.7% |
+| Version 4 | 65.6% | 25.8% | 8.6% |
 
-Version 2 had the right total, but the dark teal sat in one place: it filled 60.3% of the first screen and felt heavy. Version 3 brings that down to 25.4%.
+Version 2 had the right total, but the dark teal sat in one place: it filled 60.3% of the first screen and felt heavy. Version 3 brought that down to 25.4%. Version 4 makes that background plain white, with darker text.
 
 Version 1 was measured at 1440 px. The last column includes the pink in the pictures.
 

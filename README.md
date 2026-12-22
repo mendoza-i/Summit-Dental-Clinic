@@ -120,6 +120,6 @@ It's a static site, so any static host works. On Vercel: push this folder to Git
 ## Case study
 
 - **Challenge:** Give a patient enough to ask for a visit, without collecting health information.
-- **Approach:** One audience, one main action, and a 60-30-10 palette from dentistry: white, teal, and a coral used only for things you can click. The hero pattern is a molar drawn like the contour lines of a mountain map, to match the name.
+- **Approach:** One audience, one main action, and a 60-30-10 palette from dentistry: white, teal, and a coral used only for things you can click. The line pattern is a molar drawn like the contours of a mountain map, to match the name.
 - **Execution:** Plain HTML, CSS and JavaScript, with no build step. The chat is automatic, reads its answers from the page, and sends health questions to a dentist.
 - **Results:** None yet. This is a concept and no clinic has used it.

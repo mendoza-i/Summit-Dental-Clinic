@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150">
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 360 150">
+<style>@media (prefers-reduced-motion:no-preference){.d{animation:march 1.6s linear infinite}@keyframes march{to{stroke-dashoffset:-36}}}#still:target *{animation:none!important}</style>
 <!-- Original illustration. Tiles edge to edge with the other service strips. -->
-<path fill="#fff"  d="M8,20C2,60 6,104 26,116C40,124 48,112 60,112C72,112 80,124 94,116C114,104 118,60 112,20z"/><path fill="none" stroke="#d3e6e4" stroke-width="6" stroke-linecap="round" d="M98,56C100,80 98,96 88,104"/><path fill="#fff"  d="M248,20C242,60 246,104 266,116C280,124 288,112 300,112C312,112 320,124 334,116C354,104 358,60 352,20z"/><path fill="none" stroke="#d3e6e4" stroke-width="6" stroke-linecap="round" d="M338,56C340,80 338,96 328,104"/><path fill="none" stroke="#1e6e72" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round" d="M128,20C122,60 126,104 146,116C160,124 168,112 180,112C192,112 200,124 214,116C234,104 238,60 232,20z"/>
+<path fill="#fff"  d="M8,20C2,60 6,104 26,116C40,124 48,112 60,112C72,112 80,124 94,116C114,104 118,60 112,20z"/><path fill="none" stroke="#d3e6e4" stroke-width="6" stroke-linecap="round" d="M98,56C100,80 98,96 88,104"/><path fill="#fff"  d="M248,20C242,60 246,104 266,116C280,124 288,112 300,112C312,112 320,124 334,116C354,104 358,60 352,20z"/><path fill="none" stroke="#d3e6e4" stroke-width="6" stroke-linecap="round" d="M338,56C340,80 338,96 328,104"/><path fill="none" class="d" stroke="#1e6e72" stroke-width="4" stroke-dasharray="9 9" stroke-linecap="round" d="M128,20C122,60 126,104 146,116C160,124 168,112 180,112C192,112 200,124 214,116C234,104 238,60 232,20z"/>
 <path fill="#f2a798" d="M0,0H360V46Q358,52 350,40Q300,14 250,40Q242,52 240,46Q238,52 230,40Q180,14 130,40Q122,52 120,46Q118,52 110,40Q60,14 10,40Q2,52 0,46z"/>
 
 </svg>

@@ -1,21 +1,34 @@
 # Test results
 
-Tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
+Version 2, tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes were emulated, not real devices.
 
 ## Automatic: `python tests/test_site.py`
 
-**49 of 49 passed**, on three runs in a row.
+**83 of 83 passed**, on two runs in a row after the last change.
 
 | Area | What passed |
 |---|---|
-| Layout | No sideways scrolling at 320, 360, 390, 768, 1024, 1440, 1920 and 2560 px. Main button shows without scrolling at 390 x 844 and 1366 x 650. |
-| Links | All 4 appointment buttons lead to `#request`. Every in-page link has a target. |
+| Layout | No sideways scrolling and no cut-off text at 320, 360, 390, 768, 1024, 1440, 1920 and 2560 px. Main button shows without scrolling at 390 x 844 and 1366 x 650. |
+| Links | Every appointment button and the big coral band lead to `#request`. Every in-page link has a target. |
 | Loading | No console errors or failed files. Every file loads from the site itself. |
 | Reading | Lowest text contrast is 5.57:1 (the goal is 4.5:1). Main controls are at least 44 px tall. |
-| Keyboard | Tab reaches all 25 stops with a visible focus ring. Arrow keys change the day. |
-| Demo mode | The message follows the choices, copying works, and nothing is sent, stored or put in the address. |
+| Keyboard | Tab reaches every control with a visible focus ring. Arrow keys change the day. |
+| Request | The message follows the choices, copying works, and nothing is sent, stored or put in the address. |
+| Chat | Answers price, hours, location, HMO, services and booking, with Taglish questions. Health questions go to a dentist. Typed code stays plain text. Escape closes it. |
+| Back to top | Hidden at first, shows after scrolling, and returns to the top on phone and desktop. |
+| Open status | Right before, during and after hours, and on a Saturday night. |
+| Motion | The hero moves. "Pause animations" and the device's reduced motion setting both stop it. |
 | Live mode | Test phone and link values work. Empty, wrong and unsafe values show a message, never a button. |
 | No JavaScript | Services, hours and the sample message are still readable. |
+
+## Color balance, measured from a full-page screenshot at 1475 px
+
+| | Light (goal 60%) | Teal and dark (goal 30%) | Coral and pink (goal 10%) |
+|---|---|---|---|
+| Version 1 | 70.3% | 28.3% | 1.4% |
+| Version 2 | 61.5% | 29.9% | 8.6% |
+
+Version 1 was measured at 1440 px. The last column includes the pink in the pictures.
 
 ## Lighthouse 13.9.1, mobile, local copy
 
@@ -25,13 +38,13 @@ Tested on 23 December 2026 on a local copy in Chromium. Phone and tablet sizes w
 
 SEO is 63 because the demo asks search engines to skip it (`noindex`). That was the only SEO check it failed. A live site will score differently from a local copy.
 
-## Problem found and fixed
+## Problems found and fixed
 
-"Any open day" was not selected when the page opened. It is fixed in `script.js`, and a check now covers it. Putting the bug back made that check fail, as it should.
-
-## Looked at by eye
-
-Screenshots at 320, 390, 768, 900, 1024, 1366, 1440 and 2560 px. This was a self-review by the builder.
+| Problem | Check that now covers it |
+|---|---|
+| "Any open day" was not selected at the start | Both questions start with an answer selected |
+| The pictures ignored the reduced motion setting | Nothing moves when the device asks for less motion |
+| The clinic name was cut off at 320 px | No text is cut off, at every width |
 
 ## Not tested
 

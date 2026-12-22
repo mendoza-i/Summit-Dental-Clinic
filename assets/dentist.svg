@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 480 560" preserveAspectRatio="xMidYMax slice">
+<!-- Original illustration of an invented person. -->
+<style>@media (prefers-reduced-motion:no-preference){.eye{animation:blink 4.6s infinite;transform-box:fill-box;transform-origin:center}.body{animation:breathe 4s ease-in-out infinite alternate}.ring{animation:grow 6s ease-in-out infinite alternate;transform-origin:240px 250px}@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}@keyframes breathe{to{transform:translateY(-6px)}}@keyframes grow{to{transform:scale(1.05)}}}#still:target *{animation:none!important}</style>
+<rect width="480" height="560" fill="#8fc6c2"/><circle class="ring" cx="240" cy="250" r="206" fill="#b3d9d7"/><circle cx="240" cy="250" r="164" fill="#dcf0ec"/>
+<g class="body"><circle cx="240" cy="92" r="42" fill="#2a2326"/><path fill="#2a2326" d="M136,232C126,140 176,100 240,100S354,140 344,232C348,290 330,312 318,318H162C150,312 132,290 136,232z"/>
+<path fill="#d99a74" d="M206,300h68v76h-68z"/><path fill="#e9b48f" d="M160,214C160,160 196,140 240,140S320,160 320,214C320,290 282,334 240,334S160,290 160,214z"/>
+<path fill="#2a2326" d="M156,216C152,150 200,122 244,126C300,128 330,164 324,220C312,196 290,176 262,164C236,186 190,190 156,216z"/>
+<ellipse cx="156" cy="232" rx="13" ry="20" fill="#e9b48f"/><ellipse cx="324" cy="232" rx="13" ry="20" fill="#e9b48f"/>
+<g fill="#2a2326"><ellipse class="eye" cx="207" cy="228" rx="8" ry="10"/><ellipse class="eye" cx="273" cy="228" rx="8" ry="10"/></g>
+<g fill="none" stroke-linecap="round"><path stroke="#2a2326" stroke-width="6" d="M190,206q16,-10 32,-3M258,203q16,-7 32,3"/><path stroke="#d99a74" stroke-width="6" d="M240,236q-8,24 4,26"/></g>
+<path fill="#fff" stroke="#c4705c" stroke-width="5" stroke-linejoin="round" d="M204,280q36,14 72,0q-8,32 -36,32t-36,-32z"/><g fill="#f2a798" opacity=".6"><circle cx="184" cy="266" r="14"/><circle cx="296" cy="266" r="14"/></g>
+<path fill="#fff" d="M60,600C60,450 110,388 200,362L240,410L280,362C370,388 420,450 420,600z"/><path fill="#1e6e72" d="M200,362L240,424L280,362L300,368L262,600H218L180,368z"/><path fill="#e9b48f" d="M206,352L240,402L274,352z"/>
+<path fill="none" stroke="#c9dedb" stroke-width="5" stroke-linecap="round" d="M182,370L222,470L212,600M298,370L258,470L268,600M124,470v100M356,470v100"/>
+<rect x="300" y="452" width="72" height="34" rx="6" fill="#1e6e72"/><g transform="translate(316 469) scale(.3)"><path fill="#fff" d="M-30,-22C-30,-40 -14,-44 -8,-34C-4,-28 4,-28 8,-34C14,-44 30,-40 30,-22C30,-4 22,4 20,20C18,38 10,40 7,26C5,14 -5,14 -7,26C-10,40 -18,38 -20,20C-22,4 -30,-4 -30,-22z"/></g><path stroke="#fff" stroke-width="5" stroke-linecap="round" d="M330,463h32M330,474h22"/>
+</g></svg>

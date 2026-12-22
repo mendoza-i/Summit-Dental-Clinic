@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Summit Dental: general dentist in Baguio (concept site)</title>
-<meta name="description" content="Fictional concept site for a Baguio dental clinic. See services in plain words, sample clinic hours, and how to request an appointment.">
-<!-- This is a public demo, so search engines are asked to skip it. Remove only for a real, approved clinic. -->
+<title>Summit Dental | General dentist in Baguio City</title>
+<meta name="description" content="General dentistry near Session Road, Baguio City. See our services, clinic hours and dentist, then request an appointment.">
+<!-- Search engines are asked to skip this page. Remove this line only for a real clinic that has approved it. -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#1e6e72">
+<meta name="theme-color" content="#0f4348">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Summit Dental: a dental clinic website concept">
-<meta property="og:description" content="Services in plain words, clinic hours, and a clear way to request an appointment. Fictional concept, not a real clinic.">
+<meta property="og:title" content="Summit Dental | General dentist in Baguio City">
+<meta property="og:description" content="See our services, clinic hours and dentist, then request an appointment.">
 <!-- After you deploy, put your live address in these two lines and remove the comment marks. Link previews need the full address.
 <meta property="og:image" content="https://YOUR-ADDRESS/assets/share.png">
 <meta property="og:image:alt" content="Illustration of a bright dental room with hills outside the window">
@@ -19,49 +19,72 @@
 <link rel="preload" href="assets/fonts/wix-madefor-display-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#main">Skip to the main content</a>
-
-<p class="demo-bar">Fictional portfolio concept: no real business or transactions</p>
 
 <header class="site-header">
   <div class="wrap">
-    <a class="logo" href="#top"><img src="assets/favicon.svg" width="40" height="40" alt="">Summit Dental</a>
+    <a class="logo" href="#top"><img src="assets/favicon.svg" width="44" height="44" alt="">Summit Dental</a>
     <nav aria-label="Main">
       <a href="#services">Services</a>
-      <a href="#about">About</a>
+      <a href="#dentist">Dentist</a>
       <a href="#visit">Hours</a>
       <a href="#questions">Questions</a>
     </nav>
-    <a class="button quiet" href="#request">Request an appointment</a>
+    <a class="button" href="#request">Request an appointment</a>
   </div>
 </header>
 
 <main id="main">
 
-<!-- HERO: what it is, who it is for, what to do next -->
-<section class="hero" id="top">
+<!-- HERO: the clinic's name, what it is, what to do next, and the facts people check first -->
+<section class="hero">
+  <img class="contour" src="assets/contour.svg" width="1000" height="1000" alt="">
   <div class="wrap">
     <div class="hero-text">
-      <h1>See a dentist in Baguio without the guesswork</h1>
-      <p class="lead">Summit Dental is a general dentistry clinic for adults and families. Read what each service is, check the hours, then ask for a visit.</p>
+      <h1>
+        <span class="brand">Summit Dental
+          <svg viewBox="0 0 600 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" d="M4,30C60,8 90,6 128,20C160,32 190,34 224,18C262,0 300,2 338,20C372,36 410,34 446,18C490,0 540,6 596,14"/></svg>
+        </span>
+        <span class="tagline">See a dentist in Baguio without the guesswork</span>
+      </h1>
+      <p class="lead">General dentistry for adults and families, from a first checkup to fillings, braces advice and dentures.</p>
       <p class="actions">
-        <a class="button" href="#request">Request an appointment</a>
+        <a class="button big" href="#request"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.500h16M8 3v4M16 3v4M5.5 5h13A1.5 1.5 0 0 1 20 6.500v12a1.5 1.5 0 0 1-1.5 1.500h-13A1.5 1.5 0 0 1 4 18.500v-12A1.5 1.5 0 0 1 5.5 5zM9 14.500l2.2 2.2 4-4.2"/></svg>Request an appointment</a>
         <a class="text-link" href="#services">See our services</a>
       </p>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.200l3.4 2"/></svg>
+          <a href="#visit"><strong id="open-now">Clinic hours</strong> <span id="hours-short">See every day</span></a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.7 6.5-8 6.5-11a6.5 6.5 0 0 0-13 0c0 3 2 6.3 6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
+          <a href="#visit"><strong>Near Session Road</strong> Baguio City</a></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.500C5 4.5 8.5 3.5 10.5 5c.9.7 2.1.700 3 0C15.5 3.5 19 4.5 19 8.500c0 3-1.5 4.2-1.8 7-.4 4-2.7 6-3.5 2.5-.4-2.5-3-2.5-3.4 0-.8 3.5-3.1 1.5-3.5-2.5-.3-2.8-1.8-4-1.8-7z"/></svg>
+          <a href="#services"><strong>First visit?</strong> Start with a consultation</a></li>
+      </ul>
     </div>
   </div>
-  <img class="hero-art" src="assets/clinic-room.svg" width="1400" height="800" fetchpriority="high"
-       alt="Illustration of a bright dental room: a teal dental chair under a lamp, with pine trees and Baguio-style hillside houses outside the window">
+  <div class="hero-art">
+    <img data-moves src="assets/clinic-room.svg" width="1400" height="800" fetchpriority="high"
+         alt="A bright dental room with a teal dental chair under a lamp. Outside the window, mist moves over pine trees and hillside houses.">
+    <svg class="edge wide" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M16,0C2,18 22,36 10,56C0,74 12,90 5,100"/><path class="run" pathLength="100" d="M12.5,0C-1.5,18 18.5,36 6.5,56C-3.5,74 8.5,90 1.5,100"/></svg>
+    <svg class="edge tall" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0,12C20,0 35,18 55,9C75,0 85,14 100,6"/><path class="run" pathLength="100" d="M0,8C20,-4 35,14 55,5C75,-4 85,10 100,2"/></svg>
+    <svg width="0" height="0" aria-hidden="true"><defs>
+      <clipPath id="edge-wide" clipPathUnits="objectBoundingBox"><path d="M.16,0C.02,.18 .22,.36 .1,.56C0,.74 .12,.9 .05,1H1V0z"/></clipPath>
+      <clipPath id="edge-tall" clipPathUnits="objectBoundingBox"><path d="M0,.12C.2,0 .35,.18 .55,.09C.75,0 .85,.14 1,.06V1H0z"/></clipPath>
+    </defs></svg>
+  </div>
 </section>
 
-<!-- REASSURANCE: the worries that stop people from asking -->
+<!-- REASSURANCE: the worries that stop people from asking, joined by one line like a braces wire -->
 <section class="reassure" aria-label="Before you ask for a visit">
-  <ul class="wrap">
-    <li><strong>A person confirms your visit</strong> Staff check the schedule, then reply with a time.</li>
-    <li><strong>No medical details online</strong> You talk about your health at the clinic, in private.</li>
-    <li><strong>Ask about fees first</strong> It's fine to ask what a service costs before you come.</li>
-  </ul>
+  <div class="wrap">
+    <svg class="wire" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,30C120,4 220,56 400,30S660,4 800,30S1080,56 1200,30"/><path class="run" pathLength="100" d="M0,30C120,4 220,56 400,30S660,4 800,30S1080,56 1200,30"/></svg>
+    <ul>
+      <li><strong>A person confirms your visit</strong> Staff check the schedule, then reply with a time.</li>
+      <li><strong>Your health stays private</strong> Talk about it at the clinic, never on this page.</li>
+      <li><strong>Ask about fees first</strong> Know the price before any treatment starts.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- SERVICES: to change one, edit its <h3> and <p> -->
@@ -73,76 +96,72 @@
     </div>
     <ul class="smile">
       <li>
-        <img src="assets/service-consultation.svg" width="360" height="150" alt="">
+        <img data-moves src="assets/service-consultation.svg" width="360" height="150" alt="">
         <h3>Dental consultation</h3>
         <p>The dentist checks your teeth and gums, answers your questions and talks through what could come next.</p>
       </li>
       <li>
-        <img src="assets/service-cleaning.svg" width="360" height="150" alt="">
+        <img data-moves src="assets/service-cleaning.svg" width="360" height="150" alt="">
         <h3>Cleaning</h3>
         <p>Removes plaque and hardened tartar from your teeth, including places a toothbrush can't reach.</p>
       </li>
       <li>
-        <img src="assets/service-fillings.svg" width="360" height="150" loading="lazy" alt="">
+        <img data-moves src="assets/service-fillings.svg" width="360" height="150" loading="lazy" alt="">
         <h3>Fillings</h3>
         <p>Repairs a tooth that has a cavity or a small break by filling the damaged part.</p>
       </li>
       <li>
-        <img src="assets/service-extractions.svg" width="360" height="150" loading="lazy" alt="">
+        <img data-moves src="assets/service-extractions.svg" width="360" height="150" loading="lazy" alt="">
         <h3>Extractions</h3>
         <p>Removes a tooth. The dentist examines you first and explains whether there are other choices.</p>
       </li>
       <li>
-        <img src="assets/service-orthodontics.svg" width="360" height="150" loading="lazy" alt="">
+        <img data-moves src="assets/service-orthodontics.svg" width="360" height="150" loading="lazy" alt="">
         <h3>Orthodontic consultation</h3>
         <p>A first talk about crooked teeth or your bite, and whether braces or another option is worth looking into.</p>
       </li>
       <li>
-        <img src="assets/service-dentures.svg" width="360" height="150" loading="lazy" alt="">
+        <img data-moves src="assets/service-dentures.svg" width="360" height="150" loading="lazy" alt="">
         <h3>Dentures</h3>
         <p>Removable replacements for missing teeth. You can also ask about dentures you already wear.</p>
       </li>
     </ul>
     <p class="next">
       <a class="button" href="#request">Request an appointment</a>
-      <span class="sample">Sample services. This page is general information, not dental advice.</span>
+      <span class="note">General information only. Your dentist will advise you in person.</span>
     </p>
   </div>
 </section>
 
-<!-- ABOUT: the profile stays blank until the clinic sends verified details -->
-<section class="about" id="about">
+<!-- DENTIST: a sample profile. For a real clinic, replace every line with details you have checked. -->
+<section class="dentist" id="dentist">
   <div class="wrap">
-    <div class="about-text">
-      <h2>Know who will treat you before you sit down</h2>
-      <p>Choosing a dentist is easier when you can see who they are. That's why each dentist gets a profile here, with their name, license and clinic days.</p>
-      <p>You can ask what a step is for before it starts. A good visit has room for your questions.</p>
-      <p><a class="text-link" href="#visit">See when the clinic is open</a></p>
+    <img data-moves class="portrait" src="assets/dentist.svg" width="480" height="560" loading="lazy" alt="Illustration of a smiling dentist in a white coat and teal scrubs">
+    <div class="profile">
+      <h2>Meet the dentist who will see you</h2>
+      <p class="name"><strong>Dr. Mara Villanueva, DMD</strong> <span class="tag">Sample profile</span></p>
+      <p>She explains each step before it starts and shows you what she sees. Ask as many questions as you like.</p>
+      <dl>
+        <div><dt>Degree</dt><dd>Doctor of Dental Medicine</dd></div>
+        <div><dt>PRC license</dt><dd>No. 0000000</dd></div>
+        <div><dt>In practice</dt><dd>12 years</dd></div>
+        <div><dt>Focus</dt><dd>Family dentistry, fillings, dentures</dd></div>
+        <div><dt>Clinic days</dt><dd>Monday, Wednesday, Friday</dd></div>
+        <div><dt>Speaks</dt><dd>Ilocano, Filipino, English</dd></div>
+      </dl>
+      <p><a class="button" href="#request">Request an appointment</a></p>
     </div>
-    <figure class="profile">
-      <figcaption>Practitioner profile: verified details required</figcaption>
-      <div class="profile-body">
-        <svg viewBox="0 0 120 140" role="img" aria-label="Empty space for a dentist's photo"><rect width="120" height="140" rx="10" fill="#dcf0ec"/><path fill="#8fc6c2" d="M60 28a24 24 0 0 1 24 25c0 15-10 28-24 28S36 68 36 53a24 24 0 0 1 24-25zM14 140c0-30 20-46 46-46s46 16 46 46z"/></svg>
-        <dl>
-          <div><dt>Full name</dt><dd>Added when the clinic confirms it</dd></div>
-          <div><dt>PRC license</dt><dd>Checked before it is published</dd></div>
-          <div><dt>Focus and training</dt><dd>Only what the dentist can document</dd></div>
-          <div><dt>Clinic days</dt><dd>Set by the clinic</dd></div>
-        </dl>
-      </div>
-      <p class="sample">This is a template. No real dentist is shown on this concept site.</p>
-    </figure>
   </div>
 </section>
 
 <!-- HOURS AND LOCATION: this table is the only place the hours are written.
-     The day buttons in the request section are built from it. Add data-closed to a day to close it. -->
+     The hero, the day buttons and the chat all read it. Add data-closed to a day to close it. -->
 <section class="visit" id="visit">
   <div class="wrap">
     <div class="visit-text">
       <h2>Hours and location</h2>
       <table id="hours">
-        <caption class="sample">Sample hours for this concept</caption>
+        <caption class="hide">Clinic hours by day</caption>
         <tbody>
           <tr data-day="Monday"><th scope="row">Monday</th><td>9:00 AM to 5:00 PM</td></tr>
           <tr data-day="Tuesday"><th scope="row">Tuesday</th><td>9:00 AM to 5:00 PM</td></tr>
@@ -154,48 +173,57 @@
         </tbody>
       </table>
       <h3>Where to find us</h3>
-      <p id="address">Baguio City. The exact street address goes here once a real clinic confirms it.</p>
+      <p id="address">Ground floor, near Session Road, Baguio City. Look for the teal sign.</p>
       <p id="directions" hidden></p>
-      <p class="next"><a class="button" href="#request">Request an appointment</a></p>
     </div>
-    <figure class="front">
-      <img src="assets/clinic-front.svg" width="900" height="640" loading="lazy" alt="Illustration of a small white clinic with a teal sign, on a sloping street lined with pine trees">
-      <figcaption class="sample">Illustration only. This is not a real building or address.</figcaption>
-    </figure>
+    <img data-moves class="front" src="assets/clinic-front.svg" width="900" height="640" loading="lazy" alt="Illustration of a small white clinic with a teal sign on a sloping street, with a jeepney driving past">
   </div>
 </section>
 
-<!-- QUESTIONS: each <details> opens without JavaScript -->
+<!-- BIG BUTTON: the whole band is one link, and most of the page's coral -->
+<a class="band" href="#request">
+  <img class="contour" src="assets/contour.svg" width="1000" height="1000" loading="lazy" alt="">
+  <span class="wrap">
+    <span><strong>Request an appointment</strong> Pick a day and time, and we'll write the message for you.</span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13.5M12.5 5.5L19 12l-6.5 6.5"/></svg>
+  </span>
+</a>
+
+<!-- QUESTIONS: the chat reads its answers from here, using each data-topic -->
 <section class="questions" id="questions">
   <div class="wrap">
     <div class="intro">
       <h2>Questions patients ask first</h2>
-      <p>Something else on your mind? Ask it when you request your visit.</p>
+      <p>Didn't find yours? Tap the tooth in the corner and ask.</p>
     </div>
     <div class="faq">
-      <details open>
+      <details open data-topic="confirm">
         <summary>Is my visit booked once I send a request?</summary>
         <p>Not yet. A request tells us when you'd like to come. Your visit is booked only when our staff reply and confirm the day and time.</p>
       </details>
-      <details>
+      <details data-topic="price">
+        <summary>How much will it cost?</summary>
+        <p>It depends on what the dentist finds. Ask for the consultation fee when you request a visit, and ask for the price of any treatment before it starts.</p>
+      </details>
+      <details data-topic="hmo">
+        <summary>Do you accept my HMO or dental plan?</summary>
+        <p>Tell the staff which plan you have when you request a visit. They'll check it and tell you before you come.</p>
+      </details>
+      <details data-topic="first">
+        <summary>What happens at a first visit?</summary>
+        <p>The dentist looks at your teeth and gums, then explains what she sees and what your options are. You decide what happens next.</p>
+      </details>
+      <details data-topic="change">
+        <summary>What if I need to change my appointment?</summary>
+        <p>Tell the clinic as early as you can, using the same contact you used to book. The staff will help you find another time.</p>
+      </details>
+      <details data-topic="private">
         <summary>What should I leave out of my message?</summary>
         <p>Please leave out symptoms, medical history, photos and ID details. If the dentist needs to know something, the staff will ask you privately.</p>
       </details>
-      <details>
-        <summary>How much will it cost?</summary>
-        <p>This concept site doesn't list fees. A real clinic would publish only the prices it has approved. Either way, ask for the fee before your visit so there are no surprises.</p>
-      </details>
-      <details>
-        <summary>Do you accept my HMO or dental plan?</summary>
-        <p>No plans are listed because none have been confirmed. A real clinic would name the plans it accepts here. Check with the staff before you come.</p>
-      </details>
-      <details>
-        <summary>What if I need to change my appointment?</summary>
-        <p>Tell the clinic as early as you can, using the same contact you used to book. The staff will explain their policy when they confirm your visit.</p>
-      </details>
-      <details>
-        <summary>Can I use this page in an emergency?</summary>
-        <p>No. Nobody is watching this page for urgent messages. In an emergency, call 911 or go to the nearest hospital.</p>
+      <details data-topic="urgent">
+        <summary>What if it's an emergency?</summary>
+        <p>Don't wait for a reply here. Call 911 or go to the nearest hospital.</p>
       </details>
     </div>
   </div>
@@ -203,39 +231,38 @@
 
 <!-- REQUEST: every "Request an appointment" button on the page leads here -->
 <section class="request" id="request">
-  <img class="ridge" src="assets/ridge.svg" width="1600" height="150" loading="lazy" alt="">
-  <div class="wrap">
-    <div class="request-text">
-      <h2>Request an appointment</h2>
-      <ol>
-        <li><strong>Pick a day and time that suit you.</strong> We'll turn it into a short message.</li>
-        <li><strong>Send it to the clinic yourself.</strong> This page never sends or saves anything.</li>
-        <li><strong>Wait for the staff to confirm.</strong> Until they reply, you don't have a booking.</li>
-      </ol>
-    </div>
-
-    <div class="slip">
-      <h3>Your message</h3>
-      <form id="picker" hidden>
-        <fieldset>
-          <legend>Which day?</legend>
-          <div class="chips" id="days"></div>
-        </fieldset>
-        <fieldset>
-          <legend>What time?</legend>
-          <div class="chips">
-            <label><input type="radio" name="time" value="" checked><span>Any time</span></label>
-            <label><input type="radio" name="time" value="in the morning"><span>Morning</span></label>
-            <label><input type="radio" name="time" value="in the afternoon"><span>Afternoon</span></label>
-          </div>
-        </fieldset>
-      </form>
-      <p class="message" id="message" tabindex="-1">Hello Summit Dental. I'd like to request an appointment on any open day. Which times are free? I understand it's booked only when you confirm.</p>
-      <p class="copy-row"><button class="button" id="copy" type="button" hidden>Copy message</button> <span id="copy-status" role="status"></span></p>
-
-      <!-- Demo mode shows this note. Live mode replaces it with the clinic's own contact (see CLINIC in script.js). -->
-      <div class="channel" id="channel">
-        <p><strong>This is a demo preview.</strong> On a real clinic's site, the button to call or open their booking page appears here. This concept has no clinic behind it, so there is nobody to send this to.</p>
+  <img data-moves class="ridge" src="assets/ridge.svg" width="1600" height="150" loading="lazy" alt="">
+  <div class="inner">
+    <img class="contour" src="assets/contour.svg" width="1000" height="1000" loading="lazy" alt="">
+    <div class="wrap">
+      <div class="request-text">
+        <h2>Request an appointment</h2>
+        <ol>
+          <li><strong>Pick a day and time that suit you.</strong> We'll turn it into a short message.</li>
+          <li><strong>Copy it and send it to the clinic.</strong> This page doesn't send or save anything.</li>
+          <li><strong>Wait for the staff to confirm.</strong> Until they reply, you don't have a booking.</li>
+        </ol>
+      </div>
+      <div class="slip">
+        <h3>Your message</h3>
+        <form id="picker" hidden>
+          <fieldset>
+            <legend>Which day?</legend>
+            <div class="chips" id="days"></div>
+          </fieldset>
+          <fieldset>
+            <legend>What time?</legend>
+            <div class="chips">
+              <label><input type="radio" name="time" value="" checked><span>Any time</span></label>
+              <label><input type="radio" name="time" value="in the morning"><span>Morning</span></label>
+              <label><input type="radio" name="time" value="in the afternoon"><span>Afternoon</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <p class="message" id="message" tabindex="-1">Hello Summit Dental. I'd like to request an appointment on any open day. Which times are free? I understand it's booked only when you confirm.</p>
+        <p class="copy-row"><button class="button" id="copy" type="button" hidden>Copy message</button> <span id="copy-status" role="status"></span></p>
+        <!-- Live mode puts the clinic's own phone or booking button here (see CLINIC in script.js). -->
+        <div class="channel" id="channel" hidden></div>
       </div>
     </div>
   </div>
@@ -244,13 +271,43 @@
 
 <footer>
   <div class="wrap">
-    <p class="logo"><img src="assets/favicon.svg" width="40" height="40" alt="" loading="lazy">Summit Dental</p>
-    <p>Summit Dental is not a real clinic. Services, hours and location are samples, and the pictures are original illustrations. This page doesn't collect, store or send your information.</p>
-    <p>Website concept by Ian Mendoza, a web developer in Baguio. Do you run a clinic? Email <a href="mailto:ianmendoza590@gmail.com?subject=Website%20for%20my%20clinic">ianmendoza590@gmail.com</a>. You can also see the <a href="https://pinestransient.vercel.app/">Pine Haven</a> and <a href="https://northbrewrestaurant.vercel.app/">Northbrew</a> concepts.</p>
-    <p><a href="#top">Back to top</a></p>
+    <p class="logo"><img src="assets/favicon.svg" width="44" height="44" alt="" loading="lazy">Summit Dental</p>
+    <nav aria-label="Footer">
+      <a href="#services">Services</a>
+      <a href="#dentist">Dentist</a>
+      <a href="#visit">Hours and location</a>
+      <a href="#questions">Questions</a>
+    </nav>
+    <button class="plain" id="motion" type="button" hidden>Pause animations</button>
+    <p class="maker">Demo website by Ian Mendoza, a web developer in Baguio. The clinic, dentist and details are samples. Want one for your clinic? Email <a href="mailto:ianmendoza590@gmail.com?subject=Website%20for%20my%20clinic">ianmendoza590@gmail.com</a>.</p>
   </div>
 </footer>
 
+<!-- CORNER BUTTONS: back to top and chat. On phones they become a bar with the main action. -->
+<div class="dock" id="dock" hidden>
+  <a class="up" href="#top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5.500M5.5 11.500L12 5l6.5 6.5"/></svg></a>
+  <a class="button dock-cta" href="#request">Request an appointment</a>
+  <button class="chat-open" id="chat-open" type="button" aria-expanded="false" aria-controls="chat" aria-label="Ask a question">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#fff" d="M24 5C12.4 5 4 12.3 4 21.600c0 5.3 2.7 9.8 7.1 12.8-.2 3-1.5 5.7-3.5 7.7 4.2-.2 7.9-1.8 10.7-4.5 1.8.4 3.7.6 5.7.6 11.6 0 20-7.3 20-16.600S35.6 5 24 5z"/><path fill="#1e6e72" d="M14.5 17.500c0-5.2 4.6-6.5 7.2-4.6 1.4 1 3.2 1 4.6 0 2.6-1.9 7.2-.6 7.2 4.6 0 3.7-1.9 5.2-2.3 8.6-.5 4.9-3.3 7.3-4.3 3.1-.5-3-5.3-3-5.8 0-1 4.2-3.8 1.8-4.3-3.1-.4-3.4-2.3-4.9-2.3-8.600z"/></svg>
+  </button>
+</div>
+
+<section class="chat" id="chat" role="dialog" aria-labelledby="chat-title" hidden>
+  <header>
+    <img src="assets/favicon.svg" width="40" height="40" alt="">
+    <h2 id="chat-title">Ask Summit Dental <span>Automatic helper</span></h2>
+    <button type="button" id="chat-close" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </header>
+  <div class="log" id="chat-log" role="log" aria-live="polite" tabindex="0" aria-label="Chat messages"></div>
+  <div class="replies" id="chat-replies"></div>
+  <form id="chat-form">
+    <label class="hide" for="chat-input">Type a question</label>
+    <input id="chat-input" type="text" maxlength="200" autocomplete="off" placeholder="Type a question">
+    <button class="button" type="submit">Ask</button>
+  </form>
+</section>
+
 <script src="script.js"></script>
+<script src="chat.js"></script>
 </body>
 </html>

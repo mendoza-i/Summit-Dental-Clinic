@@ -50,6 +50,17 @@ def open_page(browser, width=1440, height=900, script=None, **options):
     return page
 
 
+def open_chat(page):
+    page.click("#chat-open")
+    return lambda: page.locator("#chat-log .bot").last.inner_text()
+
+
+def ask(page, text):
+    page.fill("#chat-input", text)
+    page.press("#chat-input", "Enter")
+    return page.locator("#chat-log .bot").last.inner_text()
+
+
 def live_script(kind="", value="", address="", map_url=""):
     """Copy script.js, but with live mode and test values filled in."""
     code = (SITE / "script.js").read_text(encoding="utf-8")
@@ -66,7 +77,7 @@ CONTRAST_JS = """() => {
   let low = {ratio: 99};
   for (const el of document.querySelectorAll('body *')) {
     const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
-    if (!own || !el.checkVisibility() || el.closest('svg,script')) continue;
+    if (!own || !el.checkVisibility({visibilityProperty: true}) || el.closest('svg,script')) continue;
     let bg = [255,255,255];
     for (let p = el; p; p = p.parentElement) { const c = rgb(getComputedStyle(p).backgroundColor); if (c.length < 4 || c[3] === 1) { bg = c.slice(0,3); break; } }
     const a = lum(rgb(getComputedStyle(el).color).slice(0,3)), b = lum(bg);
@@ -84,6 +95,8 @@ with sync_playwright() as p:
         page = open_page(browser, width)
         extra = page.evaluate("document.documentElement.scrollWidth - innerWidth")
         check(f"No sideways scrolling at {width} px", extra <= 0)
+        cut = page.evaluate("[...document.querySelectorAll('main *')].filter(e => [...e.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && e.checkVisibility() && !e.closest('svg')).filter(e => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right > innerWidth + 1; }).map(e => e.textContent.trim().slice(0, 30))")
+        check(f"No text is cut off at {width} px", not cut, str(cut) if cut else "")
         page.context.close()
     for width, height in [(390, 844), (1366, 650)]:
         page = open_page(browser, width, height)
@@ -100,8 +113,8 @@ with sync_playwright() as p:
     check("Every image has an alt attribute", page.locator("img:not([alt])").count() == 0)
     dead = page.evaluate("[...document.querySelectorAll('a[href^=\"#\"]')].map(a => a.hash.slice(1)).filter(id => !document.getElementById(id))")
     check("Every in-page link has a target", not dead, str(dead) if dead else "")
-    goals = page.eval_on_selector_all("a.button", "links => links.map(a => a.textContent.trim() + ' ' + a.getAttribute('href'))")
-    check("Every appointment button leads to #request", len(goals) >= 4 and set(goals) == {"Request an appointment #request"}, f"{len(goals)} buttons")
+    goals = page.eval_on_selector_all("a.button, a.band", "links => links.map(a => (a.querySelector('strong') || a).textContent.trim() + ' ' + a.getAttribute('href'))")
+    check("Every appointment button leads to #request", len(goals) >= 6 and set(goals) == {"Request an appointment #request"}, f"{len(goals)} buttons")
     check("No console errors or failed files", not page.problems, "; ".join(page.problems))
     check("Nothing loads from another website", all(u.startswith(URL) for u in page.requests), f"{len(page.requests)} requests, all local")
 
@@ -109,16 +122,18 @@ with sync_playwright() as p:
     for width in (390, 1440):
         view = open_page(browser, width)
         view.evaluate("document.querySelectorAll('details').forEach(d => d.open = true)")
+        if width == 390:
+            view.click("#chat-open")
         low = view.evaluate(CONTRAST_JS)
         check(f"Text contrast is at least 4.5:1 at {width} px", low["ratio"] >= 4.5, f"lowest {low['ratio']:.2f}:1, \"{low['text']}\"")
-        small = view.evaluate("[...document.querySelectorAll('.button, nav a, summary, .chips label, .text-link')].filter(e => e.checkVisibility() && e.getBoundingClientRect().height < 44).map(e => e.textContent.trim())")
+        small = view.evaluate("[...document.querySelectorAll('.button, nav a, summary, .chips label, .text-link, .facts a, .replies *, .chat header button, .chat input, .plain, .chat-open')].filter(e => e.checkVisibility() && Math.max(e.getBoundingClientRect().height, e.closest('li')?.matches('.facts li') ? e.closest('li').getBoundingClientRect().height : 0) < 44).map(e => e.textContent.trim())")
         check(f"Main controls are at least 44 px tall at {width} px", not small, str(small) if small else "")
         view.context.close()
 
     print("\nKeyboard")
     page = open_page(browser)
     reached, invisible = set(), []
-    for _ in range(60):
+    for _ in range(80):
         page.keyboard.press("Tab")
         info = page.evaluate("""() => { const e = document.activeElement; if (!e || e === document.body) return null;
             const ringOn = e.matches('.chips input') ? e.nextElementSibling : e;
@@ -130,7 +145,7 @@ with sync_playwright() as p:
         if not info["ring"]:
             invisible.append(info["text"])
     # A group of radio buttons counts as one Tab stop. The arrow keys move inside it.
-    expected = page.evaluate("[...document.querySelectorAll('a[href], button, summary')].filter(e => e.checkVisibility()).length") + 2
+    expected = page.evaluate("[...document.querySelectorAll('a[href], button, summary')].filter(e => e.checkVisibility({visibilityProperty: true})).length") + 2
     check("Tab reaches every control", len(reached) == expected, f"{len(reached)} of {expected}")
     check("Focus is visible on every control", not invisible, str(invisible) if invisible else "")
     page.locator("input[name=day]").first.focus()
@@ -150,18 +165,18 @@ with sync_playwright() as p:
     page.click("#copy")
     page.wait_for_function("document.getElementById('copy-status').textContent")
     check("Copy puts the same message on the clipboard", page.evaluate("navigator.clipboard.readText()") == page.inner_text("#message"))
-    check("Copy says nothing was sent", "Nothing has been sent" in page.inner_text("#copy-status"))
+    check("Copy says nothing was sent", "nothing was sent" in page.inner_text("#copy-status"))
     page.get_by_label("Afternoon").check()
     check("Changing an answer clears the old Copied note", page.inner_text("#copy-status") == "")
-    check("Demo mode says it is a preview and has no contact button", "demo preview" in page.inner_text("#channel") and page.locator("#channel a").count() == 0)
+    check("Demo mode has no contact button to mislead anyone", page.locator("#channel a").count() == 0)
     # Pictures further down the page load as you scroll to them, so those are allowed.
     sent = [u for u in page.requests[before:] if not re.fullmatch(re.escape(URL) + r"assets/[\w-]+\.svg", u)]
     check("Using the picker sends nothing", not sent, str(sent) if sent else f"only page pictures loaded: {len(page.requests) - before}")
     check("Choices never enter the page address", page.url == URL)
     stored = page.evaluate("localStorage.length + sessionStorage.length + document.cookie.length")
     check("Nothing is stored in the browser", stored == 0)
-    typed = page.locator("textarea, select, input:not([type=radio])").count()
-    check("There are no fields to type personal details into", typed == 0)
+    typed = page.eval_on_selector_all("textarea, select, input:not([type=radio])", "fields => fields.map(f => f.id)")
+    check("The only typing box is the chat, which sends nothing", typed == ["chat-input"])
     page = open_page(browser)
     page.evaluate("() => { navigator.clipboard.writeText = () => Promise.reject(); }")
     page.click("#copy")
@@ -179,14 +194,91 @@ with sync_playwright() as p:
         page = open_page(browser, script=live_script(kind, value))
         check(f"{name}: no button, clear message", page.locator("#channel a").count() == 0 and "aren't available yet" in page.inner_text("#channel"))
 
+    print("\nChat")
+    page = open_page(browser, permissions=["clipboard-read", "clipboard-write"])
+    last = open_chat(page)
+    hello = last()
+    check("The first message says it is automatic and private", "automatic helper" in hello and "sent or saved" in hello)
+    before = len(page.requests)
+    tests = [
+        ("magkano po ang linis?", "It depends on what the dentist finds"),
+        ("bukas ba kayo ng linggo", "Sunday, closed"),
+        ("saan po kayo", "Session Road"),
+        ("do you accept maxicare", "which plan you have"),
+        ("what is a denture", "Removable replacements"),
+        ("magpa bunot", "Which day"),
+        ("masakit ngipin ko, magkano?", "can't advise on symptoms"),
+        ("anong gamot sa maga", "can't advise on symptoms"),
+        ("sino ang dentist", "Dr. Mara Villanueva"),
+        ("do you sell shoes", "don't have an answer"),
+    ]
+    for question, expected_words in tests:
+        reply = ask(page, question)
+        check(f"\"{question}\"", expected_words in reply, "" if expected_words in reply else reply)
+    ask(page, "<img src=x onerror=alert(1)>")
+    check("Typed code stays plain text", page.locator("#chat-log img").count() == 0)
+    check("Hours in the chat match the table", "Monday to Saturday, 9:00 AM to 5:00 PM" in ask(page, "what time are you open"))
+    page.get_by_role("dialog").get_by_role("button", name="Request an appointment").click()
+    page.get_by_role("dialog").get_by_role("button", name="Tuesday").click()
+    page.get_by_role("dialog").get_by_role("button", name="Afternoon").click()
+    check("The chat writes the request", "on a Tuesday in the afternoon" in page.inner_text("#chat-log") and "on a Tuesday in the afternoon" in page.inner_text("#message"))
+    page.get_by_role("dialog").get_by_role("button", name="Copy message").click()
+    page.wait_for_function("document.querySelector('#chat-log').textContent.includes('Copied')")
+    check("The chat copies the request", "on a Tuesday in the afternoon" in page.evaluate("navigator.clipboard.readText()"))
+    check("The chat sends nothing", len(page.requests) == before)
+    page.keyboard.press("Escape")
+    check("Escape closes the chat and returns to its button", not page.locator("#chat").is_visible() and page.evaluate("document.activeElement.id") == "chat-open")
+    # Every button in the chat must lead to an answer.
+    page = open_page(browser)
+    open_chat(page)
+    silent = []
+    for name in page.locator("#chat-replies button").all_inner_texts():
+        count = page.locator("#chat-log .bot").count()
+        page.evaluate("offer(mainButtons())")
+        page.locator("#chat-replies").get_by_role("button", name=name, exact=True).click()
+        if page.locator("#chat-log .bot").count() == count:
+            silent.append(name)
+    check("Every chat button gives an answer", not silent, str(silent) if silent else "")
+
+    print("\nBack to top, open status and motion")
+    for width, height in [(390, 844), (1440, 900)]:
+        page = open_page(browser, width, height)
+        hidden_first = not page.locator(".up").is_visible()
+        page.evaluate("scrollTo({top: 3000, behavior: 'instant'})")
+        page.wait_for_function("scrollY > 2000 && document.querySelector('#dock').classList.contains('scrolled')")
+        page.locator(".up").click()
+        page.wait_for_function("scrollY === 0")
+        check(f"Back to top appears after scrolling and works at {width} px", hidden_first)
+    times = [("2026-12-23T10:00+08:00", "Open now until 5:00 PM"), ("2026-12-23T07:00+08:00", "Opens today at 9:00 AM"), ("2026-12-23T17:00+08:00", "Opens tomorrow at 9:00 AM"), ("2026-12-26T18:00+08:00", "Opens Monday at 9:00 AM")]
+    wrong = [t for t, words in times if page.evaluate("t => openStatus(new Date(t)).text", t) != words]
+    check("Open status is right before, during and after hours, and on weekends", not wrong, str(wrong) if wrong else "")
+
+    def is_moving(page):
+        page.wait_for_timeout(300)
+        first = page.screenshot()
+        page.wait_for_timeout(900)
+        return first != page.screenshot()
+
+    page = open_page(browser)
+    check("The hero moves", is_moving(page))
+    page.evaluate("document.getElementById('motion').click()")
+    page.wait_for_load_state("networkidle")
+    check("Pause animations stops everything", not is_moving(page))
+    page = open_page(browser, reduced_motion="reduce")
+    check("Nothing moves when the visitor's device asks for less motion", not is_moving(page))
+    coral = page.evaluate("""() => { const p = document.createElement('i'); p.style.color = 'var(--coral)'; document.body.append(p); const c = getComputedStyle(p).color;
+        return [...document.querySelectorAll('body *')].filter(e => getComputedStyle(e).backgroundColor === c && !e.matches('a, button')).length; }""")
+    check("The coral accent is only on things you can click", coral == 0)
+
     print("\nWithout JavaScript, and labels")
     page = open_page(browser, java_script_enabled=False)
     text = page.inner_text("body")
     services = ["Dental consultation", "Cleaning", "Fillings", "Extractions", "Orthodontic consultation", "Dentures"]
     check("All six services are readable", all(s in text for s in services))
     check("Hours and the sample message are readable", "9:00 AM to 5:00 PM" in text and "Hello Summit Dental" in text)
-    check("Controls that need JavaScript are hidden", not page.locator("#picker").is_visible() and not page.locator("#copy").is_visible())
-    check("The fictional concept label is visible", page.locator(".demo-bar").is_visible())
+    check("Controls that need JavaScript are hidden", not page.locator("#picker").is_visible() and not page.locator("#copy").is_visible() and not page.locator("#dock").is_visible())
+    check("The dentist is marked as a sample", "Sample profile" in page.inner_text(".name"))
+    check("The footer says this is a demo website", "Demo website by" in page.inner_text(".maker"))
     html = (SITE / "index.html").read_text(encoding="utf-8")
     check("Search engines are asked to skip the demo", 'name="robots" content="noindex"' in html)
     check("The hours are written only in the hours table", len(re.findall(r"9:00 AM", html)) == html.count("9:00 AM to 5:00 PM</td>"))
